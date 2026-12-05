@@ -82,7 +82,8 @@ One of the things I am particularly happy about this year was introducing our of
 
 Throughout the event, participants and spectators could follow match progress through a dedicated web application instead of depending entirely on social media updates.
 
-![Members of the organising team working at laptops beside the cricket ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-7.jpg "Behind the scenes at the tournament's live-update desk.")
+![The organising team coordinating tournament activities around a table beside the ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-8.jpg "Keeping things moving")
+![Members of the organising team working at laptops beside the cricket ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-7.jpg "Behind the scenes at the tournament's live-updates")
 
 It was exciting to see people actually using the platform to follow matches in real time. Seeing something we planned become a platform that people actively used on the event day was incredibly rewarding! 🚀
 
@@ -102,8 +103,6 @@ And yes, our semester examinations were happening in between! 🥲
 
 Balancing academics, planning, coordination, partnership outreach, and leading the organising team was certainly not easy. There were countless discussions, last-minute changes, unexpected problems, and decisions that had to be made along the way.
 
-![The organising team coordinating tournament activities around a table beside the ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-8.jpg "Keeping things moving, one discussion and decision at a time.")
-
 But seeing everything finally come together on the event day made all those late nights, stressful moments, and countless discussions worth it. ❤️
 
 ![Cricket-ground floodlights illuminating the night sky at Hit the Grounds](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-6.jpg "Under the floodlights at Hit the Grounds 2026.")
@@ -114,7 +113,7 @@ What people eventually saw on the event day was the final outcome of an enormous
 
 Looking back, Hit the Grounds has given me much more than an opportunity to organise an event.
 
-![A speaker addressing the event with a microphone while wearing a Hit the Grounds 2026 jersey](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-3.jpg "A moment on the microphone, and another part of the journey.")
+![A speaker addressing the event with a microphone while wearing a Hit the Grounds 2026 jersey](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-3.jpg)
 
 It taught me how to approach unexpected situations, manage partnerships, make decisions under pressure, coordinate with different teams, and turn ideas into reality. Most importantly, it gave me the opportunity to grow as a person and as a leader.
 
