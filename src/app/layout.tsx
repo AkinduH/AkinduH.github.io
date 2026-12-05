@@ -12,7 +12,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: "/" } } : {}),
-  title: "Akindu Himan — AI & Software Engineer",
+  title: "Akindu Himan",
   description: "Building intelligent systems with real-world impact. Explore Akindu Himan’s work in agentic AI, large language models, RAG, and software engineering.",
   applicationName: "Akindu Himan Portfolio",
   authors: [{ name: "Akindu Himan" }],
