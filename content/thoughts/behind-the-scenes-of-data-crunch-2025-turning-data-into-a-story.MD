@@ -2,7 +2,7 @@
 title: "Behind the Scenes of Data Crunch 2025: Turning Data into a Story 📊"
 excerpt: "Designing a data science competition from scratch: fictional kingdoms, real Sri Lankan datasets, hidden map clues, and production-ready machine learning challenges."
 date: "2025-05-17"
-tags: ["Data Science", "Machine Learning", "Storytelling", "Leadership"]
+tags: ["Data Science", "Leadership", "Machine Learning", "Storytelling"]
 draft: false
 coverImage: "/images/thoughts/behind-the-scenes-of-data-crunch-2025-turning-data-into-a-story/DC-1.jpg"
 coverImageAlt: "Data Crunch 2025 opening presentation"
