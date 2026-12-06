@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArticleMarkdown } from "@/components/article-markdown";
-import { ThoughtLoveButton } from "@/components/thought-love";
+import { ThoughtLoveButton, ThoughtLoveProvider } from "@/components/thought-love";
 import { ArrowLeft, ArrowUpRight, Clock3 } from "lucide-react";
 import { formatThoughtDate, getThought, getThoughts } from "@/lib/thoughts";
 
@@ -35,13 +35,12 @@ export default async function ThoughtPage({ params }: Props) {
   const { slug } = await params;
   const thought = await getThought(slug);
   if (!thought) notFound();
-  return <article className="thought-article shell">
+  return <ThoughtLoveProvider key={thought.slug} slug={thought.slug} draft={thought.draft}><article className="thought-article shell">
     <Link href="/thoughts" className="thought-back"><ArrowLeft size={17} />All thoughts</Link>
     <header className="article-heading">
       <div className="thought-tags">{thought.draft ? <span className="draft-badge">Draft preview · Not published</span> : null}{thought.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
       <h1>{thought.title}</h1>
-      <ThoughtLoveButton key={thought.slug} slug={thought.slug} draft={thought.draft} />
-      <div className="article-meta"><span>By Akindu Himan</span><time dateTime={thought.date}>{formatThoughtDate(thought.date)}</time><span><Clock3 size={14} />{thought.readingMinutes} min read</span></div>
+      <div className="article-meta"><span>By Akindu Himan</span><time dateTime={thought.date}>{formatThoughtDate(thought.date)}</time><span className="article-reading-time"><Clock3 size={14} />{thought.readingMinutes} min read</span><ThoughtLoveButton /></div>
       {thought.originalUrl ? <a className="article-original" href={thought.originalUrl} target="_blank" rel="noreferrer">Originally shared on LinkedIn<ArrowUpRight size={15} /><span className="sr-only"> (opens in a new tab)</span></a> : null}
     </header>
     {thought.coverImage ? <div className="article-cover">
@@ -57,6 +56,6 @@ export default async function ThoughtPage({ params }: Props) {
     <div className="article-prose">
       <ArticleMarkdown content={thought.content} />
     </div>
-    <footer className="article-footer"><span>Thanks for reading.</span><Link href="/thoughts">More thoughts<ArrowUpRight size={17} /></Link></footer>
-  </article>;
+    <footer className="article-footer"><div className="article-footer-thanks"><span>Thanks for reading.</span><ThoughtLoveButton /></div><Link href="/thoughts">More thoughts<ArrowUpRight size={17} /></Link></footer>
+  </article></ThoughtLoveProvider>;
 }

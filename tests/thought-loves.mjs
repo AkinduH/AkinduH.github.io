@@ -61,14 +61,23 @@ try {
     });
 
     await page.goto(`${baseURL}/thoughts/${slug}/`);
-    const button = page.locator(".thought-love-button");
+    const button = page.locator(".article-meta .thought-love-button");
+    const footerButton = page.locator(".article-footer .thought-love-button");
     await expect(button).toBeEnabled();
-    await expect(button).toContainText("Send some love");
+    await expect(button).toHaveAccessibleName("Send some love, 0 loves");
     assert.equal(signups, 0, "Reading must not create users");
-    assert.ok(await button.evaluate(el => el.previousElementSibling === null && el.parentElement.previousElementSibling?.tagName === "H1"), "Heart must be directly below the title");
+    assert.equal(await page.locator(".thought-love-button").count(), 2);
+    assert.ok(await button.evaluate(el => el.closest(".article-meta") !== null), "Header heart must be beside the article metadata");
+    assert.ok(await footerButton.evaluate(el => el.closest(".article-footer-thanks")?.textContent.includes("Thanks for reading.")), "Footer heart must be beside the thank-you message");
+    assert.ok(await button.evaluate(el => el.getBoundingClientRect().width < 90), "Heart must remain compact");
     assert.ok(await button.evaluate(el => el.getBoundingClientRect().height >= 44));
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(footerButton).toHaveAttribute("aria-pressed", "true");
+    for (const control of [button, footerButton]) {
+      assert.equal(await control.locator("svg").evaluate(el => getComputedStyle(el).fill === getComputedStyle(el).color), true, "Loved hearts must be filled");
+    }
+    await expect(footerButton).toContainText("1");
     await expect(button).toContainText("1");
     assert.equal(signups, 1);
     assert.equal(writes, 1);
@@ -81,15 +90,22 @@ try {
     await expect(page.getByRole("status")).toContainText("wait a few seconds");
     await expect(button).toHaveAttribute("aria-pressed", "true");
     failWrite = false;
-    await button.click();
+    await footerButton.click();
     await expect(button).toHaveAttribute("aria-pressed", "false");
+    await expect(footerButton).toHaveAttribute("aria-pressed", "false");
+    for (const control of [button, footerButton]) {
+      await expect(control.locator("svg")).toHaveCSS("fill", "none");
+    }
     await expect(button.locator(".thought-love-total")).toHaveText("0");
     assert.equal(signups, 1);
 
-    const violations = (await new AxeBuilder({ page }).include(".article-heading").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations;
+    const violations = (await new AxeBuilder({ page }).include(".article-heading").include(".article-footer").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations;
     assert.deepEqual(violations.map(v => v.id), [], "Heart and header accessibility");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `test-results/thought-loves-${width}.png` });
+    await page.locator(".article-footer").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `test-results/thought-loves-footer-${width}.png` });
     const beforeList = reads;
     await page.goto(`${baseURL}/thoughts/`);
     await expect(page.locator(".thought-love-count").first()).toHaveAttribute("aria-label", "0 loves");
@@ -97,10 +113,10 @@ try {
     assert.equal(signups, 1);
     failRead = true;
     await page.goto(`${baseURL}/thoughts/${slug}/`);
-    await expect(button).toContainText("Retry loves");
+    await expect(button).toHaveAccessibleName("Retry loves");
     failRead = false;
     await button.click();
-    await expect(button).toContainText("Send some love");
+    await expect(button).toHaveAccessibleName("Send some love, 0 loves");
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`${width}px: anonymous vote, persistence, removal, throttling feedback, read retry, batched counts, accessibility, and responsive layout passed (mocked API).`);

@@ -1,6 +1,6 @@
 # Love votes on GitHub Pages
 
-The article heart sits below the title. The Thoughts listing fetches shared counts in one request. The site remains a static export; only the browser contacts Supabase. Reading does not create an anonymous user. The first vote signs the reader in anonymously and stores that session in the browser.
+Compact heart-and-count buttons sit beside the article metadata and beside “Thanks for reading.” Both share one vote state and stay synchronized. The Thoughts listing fetches shared counts in one request. The site remains a static export; only the browser contacts Supabase. Reading does not create an anonymous user. The first vote signs the reader in anonymously and stores that session in the browser.
 
 ## Setup
 

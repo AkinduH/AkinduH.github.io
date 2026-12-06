@@ -30,11 +30,24 @@ export function ThoughtLoveCount({ slug }: { slug: string }) {
   </span>;
 }
 
-export function ThoughtLoveButton({ slug, draft = false }: { slug: string; draft?: boolean }) {
+type ArticleLove = {
+  state: LoveState | null;
+  loading: boolean;
+  saving: boolean;
+  available: boolean;
+  messageId: string;
+  errorMessage: string;
+  vote: () => Promise<void>;
+};
+
+const ArticleLoveContext = createContext<ArticleLove | null>(null);
+
+export function ThoughtLoveProvider({ slug, draft = false, children }: { slug: string; draft?: boolean; children: React.ReactNode }) {
   const [state, setState] = useState<LoveState | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const busy = useRef(false);
   const messageId = useId();
   const available = lovesConfigured && !draft;
@@ -45,11 +58,15 @@ export function ThoughtLoveButton({ slug, draft = false }: { slug: string; draft
     setLoading(true);
     setState(null);
     setMessage("");
+    setErrorMessage("");
     readLoves([slug]).then(rows => {
       if (!rows[0]) throw new Error("Article not registered");
       if (active) setState(rows[0]);
     }).catch(() => {
-      if (active) setMessage("Loves are unavailable right now. You can try again.");
+      if (active) {
+        setMessage("Loves are unavailable right now. You can try again.");
+        setErrorMessage("Loves are unavailable. Try again.");
+      }
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [available, slug]);
@@ -59,6 +76,7 @@ export function ThoughtLoveButton({ slug, draft = false }: { slug: string; draft
     busy.current = true;
     setSaving(true);
     setMessage("");
+    setErrorMessage("");
     try {
       if (!state) {
         const rows = await readLoves([slug]);
@@ -71,7 +89,9 @@ export function ThoughtLoveButton({ slug, draft = false }: { slug: string; draft
       }
     } catch (error) {
       const code = typeof error === "object" && error !== null && "code" in error ? error.code : "";
-      setMessage(code === "P0001" ? "Please wait a few seconds before trying again." : "Could not save your love. Please try again.");
+      const errorText = code === "P0001" ? "Please wait a few seconds before trying again." : "Could not save your love. Please try again.";
+      setMessage(errorText);
+      setErrorMessage(errorText);
     } finally {
       busy.current = false;
       setSaving(false);
@@ -79,14 +99,27 @@ export function ThoughtLoveButton({ slug, draft = false }: { slug: string; draft
   }
 
   const status = draft ? "Loves are available after publishing." : !available ? "Loves are not available yet." : message;
+  return <ArticleLoveContext.Provider value={{ state, loading, saving, available, messageId, errorMessage, vote }}>
+    {children}
+    <p id={messageId} className="sr-only" role="status">{status}</p>
+  </ArticleLoveContext.Provider>;
+}
+
+export function ThoughtLoveButton() {
+  const love = useContext(ArticleLoveContext);
+  if (!love) throw new Error("ThoughtLoveButton requires ThoughtLoveProvider");
+  const { state, loading, saving, available, messageId, errorMessage, vote } = love;
+  const label = loading ? "Loading loves" : saving ? "Saving love" : !state && available ? "Retry loves" : state?.loved ? "Remove your love" : "Send some love";
+  const count = state ? state.love_count.toLocaleString("en") : "—";
   return <div className="thought-love">
     <button type="button" className="thought-love-button" aria-pressed={state?.loved ?? false}
+      aria-label={`${label}${state ? `, ${count} ${state.love_count === 1 ? "love" : "loves"}` : ""}`}
+      title={label}
       aria-describedby={messageId} aria-busy={loading || saving}
       disabled={!available || loading || saving} onClick={vote}>
-      <Heart size={19} fill={state?.loved ? "currentColor" : "none"} aria-hidden="true" />
-      <span>{loading ? "Loading loves…" : saving ? "Saving…" : !state && available ? "Retry loves" : state?.loved ? "Loved" : "Send some love"}</span>
-      <span className="thought-love-total">{state ? state.love_count.toLocaleString("en") : "—"}</span>
+      <Heart size={16} fill={state?.loved ? "currentColor" : "none"} aria-hidden="true" />
+      <span className="thought-love-total" aria-hidden="true">{count}</span>
     </button>
-    <p id={messageId} className="thought-love-message" role="status">{status}</p>
+    {errorMessage ? <span className="thought-love-message" aria-hidden="true">{errorMessage}</span> : null}
   </div>;
 }
