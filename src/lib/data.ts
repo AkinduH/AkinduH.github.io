@@ -124,6 +124,40 @@ export const projects: Project[] = [
       { label: "Explore forecasts", href: "https://www.kaggle.com/code/akinduhiman/sri-lankan-prices-and-indices-forecasting" },
     ],
   },
+  {
+    id: "urban-issues",
+    title: "Urban Issues Detector",
+    category: "Computer vision & object detection",
+    description: "Detecting urban issues with a YOLOv8 model trained on a custom dataset, with the model notebook and dataset available on Kaggle.",
+    tags: ["YOLOv8", "Computer vision", "Object detection", "Kaggle"],
+    color: "blue",
+    details: "An urban issues detection project using YOLOv8 and a custom dataset. The model notebook and dataset are available on Kaggle.",
+    contribution: [
+      "Trained a YOLOv8 model on a custom urban issues dataset.",
+      "Shared the model notebook and dataset on Kaggle.",
+    ],
+    links: [
+      { label: "Explore the model", href: "https://www.kaggle.com/code/akinduhiman/urban-issues-detector-yolov8" },
+      { label: "View dataset", href: "https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset" },
+    ],
+  },
+  {
+    id: "rohlik-forecasting",
+    title: "Rohlik Orders Forecasting Challenge",
+    cardTitle: "Rohlik Orders Forecasting",
+    category: "Order forecasting & data analysis",
+    description: "Exploring order forecasting through a complete analysis notebook for the Rohlik Orders Forecasting Challenge on Kaggle.",
+    tags: ["Time series", "Forecasting", "Data analysis", "Kaggle"],
+    color: "slate",
+    details: "A complete analysis notebook for the Rohlik Orders Forecasting Challenge, published on Kaggle.",
+    contribution: [
+      "Developed the Rohlik Orders Forecasting Complete Analysis notebook.",
+      "Published the analysis on Kaggle.",
+    ],
+    links: [
+      { label: "View Kaggle notebook", href: "https://www.kaggle.com/code/akinduhiman/rohlik-orders-forecasting-complete-analysis" },
+    ],
+  },
 ];
 
 export const technologies = [
