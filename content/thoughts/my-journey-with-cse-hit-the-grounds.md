@@ -1,5 +1,5 @@
 ---
-title: "My Journey with Hit the Grounds 🏏"
+title: "My Journey with CSE Hit the Grounds 🏏"
 excerpt: "From a team player in 2024 to Chairperson in 2026: partnership roller coasters, a purple cap hunt, and the lessons behind an unforgettable journey."
 date: "2026-11-21"
 tags: ["Leadership", "Community", "Cricket", "Personal Growth"]
