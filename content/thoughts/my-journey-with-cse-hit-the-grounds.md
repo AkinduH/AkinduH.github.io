@@ -4,7 +4,7 @@ excerpt: "From a team player in 2024 to Chairperson in 2026: partnership roller 
 date: "2026-11-21"
 tags: ["Leadership", "Community", "Cricket", "Personal Growth"]
 draft: false
-coverImage: "/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg"
+coverImage: "/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-cover.jpg"
 coverImageAlt: "The Hit the Grounds 2026 organising committee together on the cricket ground"
 ---
 
