@@ -136,7 +136,7 @@ export const technologies = [
 
 export const awards = [
   { place: "Champion", title: "SLIoT Challenge 2025", detail: "Open Category · National IoT innovation competition" },
-  { place: "International finalist", title: "NUS Medical Grand Challenge 2026", detail: "Represented the only Sri Lankan team" },
+  { place: "Finalist", title: "NUS Medical Grand Challenge 2026", detail: "Represented the only Sri Lankan team" },
   { place: "1st runner-up", title: "Tech-Triathlon 2024", detail: "Rootcode · Hackathon, Designthon & Datathon" },
   { place: "2nd runner-up", title: "Datastorm 6.0", detail: "OCTAVE & Rotaract Clubs of UoM and UoC" },
   { place: "2nd runner-up", title: "SLIIT Codefest Datathon 2025", detail: "SLIIT in partnership with Rootcode" },

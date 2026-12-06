@@ -128,6 +128,10 @@ svg { flex-shrink: 0; }
 .about-fact-group { grid-template-columns: 1fr; gap: 26px; }
 .leadership-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 42px; }
 .fact-row .leadership-role { margin-top: 15px; color: #e0e0da; }
+.leadership-role-with-link { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.leadership-read { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: #aad7f1; font-size: 12px; }
+.leadership-read:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.leadership-read:focus-visible { outline: 2px solid #a4d5f2; outline-offset: 4px; border-radius: 3px; }
 .role-dates { display: block; font-size: 13px; color: #bdbdb7; margin-top: 4px; line-height: 1.8; }
 .section-divider { width: 100%; height: 22px; background: linear-gradient(90deg, #5cc9bd1a, #286d8f 70%, #2d7391); clip-path: polygon(0 2%, 100% 0, 100% 100%); }
 .section-divider.reverse { background: linear-gradient(90deg, #72b77c 0%, #3e8167 45%, #32695a22); clip-path: polygon(0 0, 100% 100%, 0 100%); }

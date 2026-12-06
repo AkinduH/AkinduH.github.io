@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, BookOpen, Download, Github, GraduationCap, Heart, Linkedin, Mail, Trophy, Users } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { HeroArt } from "@/components/hero-art";
@@ -44,11 +45,11 @@ export default function Home() {
                 </div>
                 <div className="leadership-org">
                   <h4>CSE Hit the Grounds 2026</h4>
-                  <p className="leadership-role">Chairperson</p>
+                  <p className="leadership-role leadership-role-with-link">Chairperson<Link className="leadership-read" href="/thoughts/my-journey-with-cse-hit-the-grounds/">Read<ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> about CSE Hit the Grounds</span></Link></p>
                 </div>
                 <div className="leadership-org">
                   <h4>Data Crunch Competition by CSE Codejam 2024</h4>
-                  <p className="leadership-role">Competition Lead</p>
+                  <p className="leadership-role leadership-role-with-link">Competition Lead<Link className="leadership-read" href="/thoughts/behind-the-scenes-of-data-crunch-2025-turning-data-into-a-story/">Read<ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> about Data Crunch</span></Link></p>
                 </div>
               </div></div>
             </div>
