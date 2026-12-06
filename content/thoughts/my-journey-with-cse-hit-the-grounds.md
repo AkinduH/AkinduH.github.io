@@ -4,6 +4,8 @@ excerpt: "From a team player in 2024 to Chairperson in 2026: partnership roller 
 date: "2026-11-21"
 tags: ["Leadership", "Community"]
 draft: false
+coverImage: "/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg"
+coverImageAlt: "The Hit the Grounds 2026 organising committee together on the cricket ground"
 ---
 
 **From a team player in 2024 to the Chairperson in 2026. What a journey it has been!**
@@ -117,7 +119,7 @@ Looking back, Hit the Grounds has given me much more than an opportunity to orga
 
 It taught me how to approach unexpected situations, manage partnerships, make decisions under pressure, coordinate with different teams, and turn ideas into reality. Most importantly, it gave me the opportunity to grow as a person and as a leader.
 
-![The Hit the Grounds 2026 organizing committee together on the cricket ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-OC.jpeg)
+![The Hit the Grounds 2026 organizing committee together on the cricket ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg)
 
 From being a player in 2024, to leading my batch team in 2025, and finally having the responsibility of leading the entire event in 2026, this has truly been a special journey.
 

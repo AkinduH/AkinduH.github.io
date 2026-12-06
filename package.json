@@ -10,12 +10,14 @@
     "test:browser": "node tests/browser.mjs",
     "test:thoughts": "node tests/thoughts.mjs",
     "test:thought-images": "node tests/thought-images.mjs",
+    "test:share-preview": "node tests/share-preview.mjs",
     "test:publishing": "node tests/publishing.mjs",
     "new:thought": "node scripts/new-thought.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.0.0",
     "gray-matter": "^4.0.3",
+    "image-size": "^2.3.0",
     "lucide-react": "^0.468.0",
     "next": "^16.0.0",
     "react": "^19.0.0",

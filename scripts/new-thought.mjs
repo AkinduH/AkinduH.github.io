@@ -12,7 +12,7 @@ if (!title || title === "--help") {
   await mkdir(directory, { recursive: true });
   const filename = path.join(directory, `${slug}.md`);
   const date = new Date().toISOString().slice(0, 10);
-  const template = `---\ntitle: ${JSON.stringify(title)}\nexcerpt: "Add a short summary of your thought here."\ndate: "${date}"\ntags: ["Notes"]\ndraft: true\n---\n\nStart your thought here. Write in your own voice.\n\n<!-- Add images anywhere between paragraphs. Put the image file in public/images/thoughts/${slug}/, then use:\n![Describe what the image shows](/images/thoughts/${slug}/photo.webp "Optional caption")\n-->\n\n## A little more context\n\nAdd your story, ideas, or lessons learned. Markdown supports **bold text**, lists, and [links](https://example.com).\n`;
+  const template = `---\ntitle: ${JSON.stringify(title)}\nexcerpt: "Add a short summary of your thought here."\ndate: "${date}"\ntags: ["Notes"]\ndraft: true\n# Optional: uncomment after adding your cover image.\n# coverImage: "/images/thoughts/${slug}/cover.jpg"\n# coverImageAlt: "Describe your cover image"\n---\n\nStart your thought here. Write in your own voice.\n\n<!-- Add images anywhere between paragraphs. Put the image file in public/images/thoughts/${slug}/, then use:\n![Describe what the image shows](/images/thoughts/${slug}/photo.webp "Optional caption")\n-->\n\n## A little more context\n\nAdd your story, ideas, or lessons learned. Markdown supports **bold text**, lists, and [links](https://example.com).\n`;
   try {
     await writeFile(filename, template, { flag: "wx" });
     await mkdir(path.join(process.cwd(), "public", "images", "thoughts", slug), { recursive: true });

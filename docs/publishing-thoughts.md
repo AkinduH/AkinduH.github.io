@@ -40,6 +40,25 @@ This adds an “Originally shared on LinkedIn” link. Omit `originalUrl` for or
 
 Raw HTML and executable MDX are not enabled. Markdown is rendered as content, not code.
 
+### Choose the cover and link-preview image
+
+Add these optional fields at the top of the article, inside its `---` block:
+
+```yaml
+coverImage: "/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg"
+coverImageAlt: "The Hit the Grounds 2026 organising committee on the cricket ground"
+```
+
+The selected photo appears beneath the article title and is used for Open Graph previews (LinkedIn, Facebook, WhatsApp, and other services) and large-image X/Twitter cards. Each article can choose its own image.
+
+Use a file under `public/images/` and reference it without `/public`. Its dimensions are detected automatically; a missing or invalid file fails the build with an explanatory error. An ordinary JPG or PNG is recommended for the widest social-platform compatibility. Prefer a landscape photo at least 1,200 pixels wide; individual platforms may crop it differently.
+
+Rebuild and deploy after changing the setting. Sharing services cache previews: an already-shared link may continue showing the old image until the service refreshes it. LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/) can request a new scrape.
+
+The production origin defaults to `https://akinduh.github.io`. If the site moves, set `NEXT_PUBLIC_SITE_URL` before building so the generated `og:image`, `twitter:image`, and canonical URLs stay absolute and correct. No JavaScript is required for social crawlers to read these tags.
+
+If `coverImage` is omitted, the article keeps the site's default social image and no cover photo is added to the page. Images within the article body work independently.
+
 ### Add images anywhere in the article
 
 Images appear exactly where you put their Markdown: before or after any paragraph, between sections, or at the end. You are not limited to a cover image. You can add multiple images.

@@ -3,6 +3,14 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
+import { imageSize } from "image-size";
+
+type ThoughtCover = {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+};
 
 export type Thought = {
   slug: string;
@@ -12,6 +20,7 @@ export type Thought = {
   tags: string[];
   draft: boolean;
   originalUrl?: string;
+  coverImage?: ThoughtCover;
   content: string;
   readingMinutes: number;
 };
@@ -38,6 +47,29 @@ export const getThoughts = cache(async (): Promise<Thought[]> => {
         if (typeof data.originalUrl !== "string" || new URL(data.originalUrl).protocol !== "https:") fail("originalUrl");
       } catch { fail("originalUrl"); }
     }
+    let coverImage: ThoughtCover | undefined;
+    if (data.coverImage !== undefined) {
+      if (typeof data.coverImage !== "string" || !data.coverImage.startsWith("/images/") || /[\\?#]/.test(data.coverImage)) fail("coverImage");
+      const publicDirectory = path.join(process.cwd(), "public");
+      const filename = path.resolve(publicDirectory, `.${data.coverImage}`);
+      const relative = path.relative(publicDirectory, filename);
+      if (relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) fail("coverImage");
+      if (data.coverImageAlt !== undefined && (typeof data.coverImageAlt !== "string" || !data.coverImageAlt.trim())) fail("coverImageAlt");
+      try {
+        const dimensions = imageSize(await readFile(filename));
+        if (!dimensions.width || !dimensions.height) fail("coverImage");
+        coverImage = {
+          url: data.coverImage,
+          alt: data.coverImageAlt?.trim() || data.title.trim(),
+          width: dimensions.width,
+          height: dimensions.height,
+        };
+      } catch {
+        throw new Error(`Cannot read coverImage "${data.coverImage}" in content/thoughts/${file.name}. Use an existing image under public/images/.`);
+      }
+    } else if (data.coverImageAlt !== undefined) {
+      fail("coverImageAlt (requires coverImage)");
+    }
     if (!content.trim()) fail("content");
     return {
       slug,
@@ -47,6 +79,7 @@ export const getThoughts = cache(async (): Promise<Thought[]> => {
       tags: data.tags as string[],
       draft: data.draft,
       originalUrl: data.originalUrl as string | undefined,
+      coverImage,
       content: content.trim(),
       readingMinutes: Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 220)),
     } satisfies Thought;

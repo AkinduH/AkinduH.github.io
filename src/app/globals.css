@@ -353,6 +353,8 @@ svg { flex-shrink: 0; }
 .article-original { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 12px; color: #a4d2ee; font-size: 13px; }
 .article-original:hover { color: white; }
 .article-prose { padding-top: 12px; font-size: 17px; line-height: 1.95; color: #d8d8d0; overflow-wrap: anywhere; }
+.article-cover { margin-top: 32px; }
+.article-cover img { display: block; width: 100%; height: auto; border-radius: 13px; border: 1px solid #ffffff1a; }
 .article-prose > p { margin-top: 25px; }
 .article-prose h2 { font-weight: 500; font-size: 28px; line-height: 1.5; color: #f5f5ee; margin: 43px 0 15px; letter-spacing: -.6px; }
 .article-prose h3 { font-weight: 500; font-size: 23px; line-height: 1.5; color: #f5f5ee; margin: 33px 0 13px; }
@@ -404,6 +406,8 @@ svg { flex-shrink: 0; }
   .article-meta { gap: 9px 17px; font-size: 12px; margin-top: 23px; }
   .article-original { font-size: 12px; margin-top: 10px; }
   .article-prose { font-size: 16px; line-height: 1.95; padding-top: 3px; }
+  .article-cover { margin-top: 25px; }
+  .article-cover img { border-radius: 10px; }
   .article-prose h2 { font-size: 25px; }.article-prose h3 { font-size: 21px; }
   .article-prose blockquote { padding-left: 16px; }
   .article-prose pre { padding: 16px; font-size: 13px; }

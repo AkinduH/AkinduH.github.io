@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArticleMarkdown } from "@/components/article-markdown";
 import { ArrowLeft, ArrowUpRight, Clock3 } from "lucide-react";
@@ -18,13 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const thought = await getThought(slug);
   if (!thought) notFound();
   const title = `${thought.title} — Akindu Himan`;
+  const image = thought.coverImage ?? { url: "/opengraph-image", alt: "Akindu Himan — Thoughts", width: 1200, height: 630 };
   return {
     title,
     description: thought.excerpt,
-    alternates: { canonical: `/thoughts/${slug}` },
+    alternates: { canonical: `/thoughts/${slug}/` },
     robots: thought.draft ? { index: false, follow: false } : { index: true, follow: true },
-    openGraph: { type: "article", title, description: thought.excerpt, url: `/thoughts/${slug}`, publishedTime: thought.date, authors: ["Akindu Himan"], tags: thought.tags, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title, description: thought.excerpt },
+    openGraph: { type: "article", title, description: thought.excerpt, url: `/thoughts/${slug}/`, publishedTime: thought.date, authors: ["Akindu Himan"], tags: thought.tags, images: [image] },
+    twitter: { card: "summary_large_image", title, description: thought.excerpt, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 
@@ -40,6 +42,16 @@ export default async function ThoughtPage({ params }: Props) {
       <div className="article-meta"><span>By Akindu Himan</span><time dateTime={thought.date}>{formatThoughtDate(thought.date)}</time><span><Clock3 size={14} />{thought.readingMinutes} min read</span></div>
       {thought.originalUrl ? <a className="article-original" href={thought.originalUrl} target="_blank" rel="noreferrer">Originally shared on LinkedIn<ArrowUpRight size={15} /><span className="sr-only"> (opens in a new tab)</span></a> : null}
     </header>
+    {thought.coverImage ? <div className="article-cover">
+      <Image
+        src={thought.coverImage.url}
+        alt={thought.coverImage.alt}
+        width={thought.coverImage.width}
+        height={thought.coverImage.height}
+        sizes="(max-width: 700px) calc(100vw - 44px), 790px"
+        preload
+      />
+    </div> : null}
     <div className="article-prose">
       <ArticleMarkdown content={thought.content} />
     </div>

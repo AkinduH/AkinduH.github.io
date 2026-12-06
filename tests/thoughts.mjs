@@ -41,7 +41,7 @@ try {
         await expect(page.locator(".article-prose").getByRole("heading", { name: /The Great Purple Cap Hunt!/ })).toBeVisible();
         assert.equal(await page.locator(".article-prose h2").count(), 5);
         assert.equal(await page.locator(".article-prose img").count(), 8);
-        for (const filename of ["HTG-2.jpeg", "HTG-3.jpg", "HTG-4.jpg", "HTG-5.jpg", "HTG-6.jpg", "HTG-7.jpg", "HTG-8.jpg", "HTG-OC.jpeg"]) {
+        for (const filename of ["HTG-2.jpeg", "HTG-3.jpg", "HTG-4.jpg", "HTG-5.jpg", "HTG-6.jpg", "HTG-7.jpg", "HTG-8.jpg", "HTG-1.jpeg"]) {
           const image = page.locator(`.article-prose img[src$="/${filename}"]`);
           assert.equal(await image.count(), 1, `${filename} should appear exactly once`);
           await image.scrollIntoViewIfNeeded();
@@ -53,6 +53,9 @@ try {
         }
         assert.equal(await page.locator(".article-prose li").count(), 3);
         assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "article");
+        await expect(page.locator(".article-cover img")).toHaveAttribute("src", "/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg");
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /https:\/\/[^/]+\/images\/thoughts\/my-journey-with-cse-hit-the-grounds\/HTG-1\.jpeg$/);
+        await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", /\/HTG-1\.jpeg$/);
         assert.ok((await page.locator('link[rel="canonical"]').getAttribute("href")).replace(/\/$/, "").endsWith(`/thoughts/${slug}`));
         assert.equal(await page.getByRole("link", { name: /Originally shared on LinkedIn/ }).count(), 0);
       }
