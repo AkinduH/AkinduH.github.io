@@ -2,7 +2,7 @@
 title: "BattleBots: Behind the Scenes of RoboGames 2024/25 🤖"
 excerpt: "From building a battle arena from scratch to handling delays and a lighting controversy: behind the scenes of coordinating BattleBots at IESL RoboGames 2024/25."
 date: "2025-03-30"
-tags: ["Leadership", "Robotics", "Event Management", "Personal Growth"]
+tags: ["Decision Making", "Event Management", "Leadership", "Personal Growth"]
 draft: false
 coverImage: "/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-2.jpeg"
 coverImageAlt: "RoboGames organising committee group photograph"

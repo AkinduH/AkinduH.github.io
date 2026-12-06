@@ -350,6 +350,15 @@ svg { flex-shrink: 0; }
 .article-heading h1 { font-size: clamp(32px, 4.3vw, 53px); line-height: 1.26; letter-spacing: -1.6px; font-weight: 600; margin-top: 22px; text-wrap: balance; overflow-wrap: anywhere; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 25px; font-size: 13px; color: #c6c6bf; line-height: 1.8; }
 .article-meta > span:last-child { display: inline-flex; align-items: center; gap: 6px; }
+.thought-love { margin-top: 22px; }
+.thought-love-button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 15px; border: 1px solid #e9a6ba80; border-radius: 999px; color: #f4bdd0; background: #e9a6ba0a; font-size: 13px; cursor: pointer; transition: background .15s, border-color .15s; }
+.thought-love-button:hover:not(:disabled) { background: #e9a6ba20; border-color: #f4bdd0; }
+.thought-love-button[aria-pressed="true"] { background: #e9a6ba26; border-color: #f4bdd0; }
+.thought-love-button:focus-visible { outline: 2px solid #a4d5f2; outline-offset: 4px; }
+.thought-love-button:disabled { color: #c5b6bc; border-color: #a3959b80; cursor: not-allowed; }
+.thought-love-total { min-width: 1.5ch; padding-left: 10px; border-left: 1px solid #e9a6ba55; font-variant-numeric: tabular-nums; }
+.thought-love-message { min-height: 1.6em; margin-top: 7px; color: #c6c6bf; font-size: 12px; line-height: 1.6; }
+.thought-entry-date > .thought-love-count { color: #eeb2c6; }
 .article-original { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 12px; color: #a4d2ee; font-size: 13px; }
 .article-original:hover { color: white; }
 .article-prose { padding-top: 12px; font-size: 17px; line-height: 1.95; color: #d8d8d0; overflow-wrap: anywhere; }
