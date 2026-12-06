@@ -1,6 +1,6 @@
 ---
 title: "Behind the Scenes of Data Crunch 2025: Turning Data into a Story 📊"
-excerpt: "Designing a data science competition from scratch: fictional kingdoms, real Sri Lankan datasets, hidden map clues, and production-ready machine learning challenges."
+excerpt: "Designing a data science competition: fictional kingdoms, real Sri Lankan data, hidden clues, and production-ready machine learning challenges."
 date: "2025-05-17"
 tags: ["Data Science", "Leadership", "Machine Learning", "Storytelling"]
 draft: false
