@@ -40,6 +40,12 @@ for (const filename of entries.filter(name => name.toLowerCase().endsWith(".md")
     assert.equal(size.type, "jpg");
     assert.ok(imageBytes.length < 300 * 1024, "The optimized preview should stay below 300 KB");
   }
+  if (slug === "battlebots-behind-the-scenes-of-robogames-2024-25") {
+    assert.equal(size.width, 1200);
+    assert.equal(size.height, 675);
+    assert.ok(!size.orientation || size.orientation === 1, "Cover pixels must be upright without relying on EXIF rotation");
+    assert.ok(imageBytes.length < 300 * 1024, "The upright cover should remain lightweight");
+  }
   checked++;
   console.log(`${slug}: absolute Open Graph and X/Twitter image URLs, alt text, dimensions, top cover, and exported file verified.`);
 }

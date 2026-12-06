@@ -4,7 +4,7 @@ excerpt: "From building a battle arena from scratch to handling delays and a lig
 date: "2025-03-30"
 tags: ["Decision Making", "Event Management", "Leadership", "Personal Growth"]
 draft: false
-coverImage: "/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-2.jpeg"
+coverImage: "/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-cover.jpg"
 coverImageAlt: "RoboGames organising committee group photograph"
 ---
 
