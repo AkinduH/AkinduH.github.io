@@ -4,7 +4,7 @@ import { ArrowUpRight, Clock3, PenLine } from "lucide-react";
 import { Selection } from "@/components/design";
 import { formatThoughtDate, getThoughts } from "@/lib/thoughts";
 
-const title = "Thoughts — Akindu Himan";
+const title = "Thoughts by me";
 const description = "Short articles and personal reflections on building, learning, leadership, and life along the way.";
 
 export const metadata: Metadata = {
