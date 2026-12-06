@@ -16,11 +16,11 @@ Introducing BattleBots for the first time at RoboGames came with its own set of 
 
 One of the biggest challenges before the event was building the battle arena. No one at our university had built one before, so we were essentially starting from scratch.
 
-![Initial 3D design of the battle arena](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-1.jpeg)
+![Initial 3D design of the battle arena](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-1.jpeg "Initial 3D design of the battle arena")
 
 The tremendous efforts of Osanda and Sahan made this possible. From planning and designing the arena to turning it into an actual structure, they managed to create something that would last beyond a single edition of RoboGames.
 
-![Battle arena under construction](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-7.jpeg)
+![Battle arena under construction](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-7.jpeg "Battle arena under construction")
 
 One of the most satisfying things is knowing that the same arena continues to be used in subsequent editions, carrying forward the legacy of what we started.
 
@@ -30,7 +30,7 @@ In the days leading up to the event, one of my responsibilities was designing th
 
 With 17 competing teams, spectators, judges, and organising committee members, fitting everything into the limited available space was an interesting challenge.
 
-![Basement layout plan](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-8.jpg)
+![Basement layout plan](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-8.jpg "Basement layout plan")
 
 It wasn't simply about finding a place for everyone. I had to consider safety, crowd management, accessibility, operational efficiency, and even the positioning of rival teams😅.
 
@@ -84,7 +84,7 @@ Looking back, agreeing to the rematch was the right decision. As an organiser, e
 
 After numerous matches, unexpected moments, and intense competition, the tournament finally crowned its champion.
 
-Nemesis, already a champion from some recent competitions, once again demonstrated its capabilities and emerged as the champion of the BattleBots tournament at RoboGames 2024/25.
+OG Nemesis, already a champion from some recent competitions, once again demonstrated its capabilities and emerged as the champion of the BattleBots tournament at RoboGames 2024/25.
 
 ![Nemesis inside the battle arena](/images/thoughts/battlebots-behind-the-scenes-of-robogames-2024-25/bb-6.jpeg)
 
