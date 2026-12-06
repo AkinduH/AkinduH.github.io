@@ -28,7 +28,7 @@ export default function Home() {
         <section className="about-section section" id="about" aria-labelledby="about-title">
           <div className="shell">
             <h2 id="about-title" className="section-heading">Get to know <Selection label="Akindu">Me</Selection></h2>
-            <p className="about-intro">I&apos;m a Computer Science & Engineering undergraduate at the University of Moratuwa, specializing in Data Science and Engineering. I build AI-powered systems, RAG architectures, and agentic frameworks, connecting AI research with practical software engineering.</p>
+            <p className="about-intro">I build AI-powered systems, RAG architectures, and agentic frameworks, connecting AI research with practical software engineering.</p>
             <div className="about-facts">
               <div className="fact-row about-fact-group"><h3><GraduationCap className="fact-icon gold" size={23} />Education</h3><div><h4>University of Moratuwa <span>2023 — Present</span></h4><p>B.Sc. Engineering (Hons), Computer Science & Engineering</p><p>Specialized in Data Science</p></div></div>
               <div className="fact-row about-fact-group"><h3><Users className="fact-icon mint" size={23} />Leadership</h3><div className="leadership-grid">

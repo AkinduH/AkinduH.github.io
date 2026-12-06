@@ -127,10 +127,11 @@ export const projects: Project[] = [
 ];
 
 export const technologies = [
-  "Python", "C++", "Java", "SQL", "TypeScript",
-  "PostgreSQL", "MySQL", "Firebase", "SQLite", "Qdrant", "FAISS",
-  "GCP", "Git", "Docker", "Kaggle", "Hugging Face", "n8n",
-  "PyTorch", "TensorFlow", "LangChain", "LangGraph", "FastAPI", "Next.js",
+  "LangGraph", "PostgreSQL", "Python", "Docker", "Hugging Face",
+  "TypeScript", "Qdrant", "PyTorch", "Git", "Next.js",
+  "FAISS", "Java", "GCP", "FastAPI", "SQLite",
+  "TensorFlow", "C++", "n8n", "MySQL", "LangChain",
+  "SQL", "Kaggle", "Firebase",
 ];
 
 export const awards = [
