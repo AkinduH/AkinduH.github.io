@@ -119,8 +119,6 @@ Looking back, Hit the Grounds has given me much more than an opportunity to orga
 
 It taught me how to approach unexpected situations, manage partnerships, make decisions under pressure, coordinate with different teams, and turn ideas into reality. Most importantly, it gave me the opportunity to grow as a person and as a leader.
 
-![The Hit the Grounds 2026 organizing committee together on the cricket ground](/images/thoughts/my-journey-with-cse-hit-the-grounds/HTG-1.jpeg)
-
 From being a player in 2024, to leading my batch team in 2025, and finally having the responsibility of leading the entire event in 2026, this has truly been a special journey.
 
 There were moments when everything went according to plan, moments when everything seemed to fall apart, and moments when the smallest victories felt like the biggest achievements.
