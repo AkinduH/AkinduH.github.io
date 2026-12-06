@@ -36,7 +36,7 @@ try {
     assert.equal(await page.getByText("Specialized in Data Science", { exact: true }).count(), 1);
     assert.equal(await page.locator(".leadership-org").count(), 4);
     assert.equal(await page.locator(".leadership-org").filter({ hasText: "CSE Hit the Grounds" }).getByText("Chairperson", { exact: false }).count(), 1);
-    assert.equal(await page.locator(".leadership-org").filter({ hasText: "Data Crunch Competition by CSE Codejam 2024" }).getByText("Competition Lead", { exact: true }).count(), 1);
+    assert.equal(await page.locator(".leadership-org").filter({ hasText: "Data Crunch by CSE Codejam 2024" }).getByText("Competition Lead", { exact: true }).count(), 1);
     assert.equal(await page.getByRole("heading", { name: "CSE Hit the Grounds 2026", exact: true }).count(), 1);
     assert.equal(await page.locator(".about-fact-group").count(), 2);
     for (const group of await page.locator(".about-fact-group").all()) {

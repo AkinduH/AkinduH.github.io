@@ -48,7 +48,7 @@ export default function Home() {
                   <p className="leadership-role leadership-role-with-link">Chairperson<Link className="leadership-read" href="/thoughts/my-journey-with-cse-hit-the-grounds/">Read<ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> about CSE Hit the Grounds</span></Link></p>
                 </div>
                 <div className="leadership-org">
-                  <h4>Data Crunch Competition by CSE Codejam 2024</h4>
+                  <h4>Data Crunch by CSE Codejam 2024</h4>
                   <p className="leadership-role leadership-role-with-link">Competition Lead<Link className="leadership-read" href="/thoughts/behind-the-scenes-of-data-crunch-2025-turning-data-into-a-story/">Read<ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> about Data Crunch</span></Link></p>
                 </div>
               </div></div>
