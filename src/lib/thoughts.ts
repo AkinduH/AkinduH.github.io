@@ -29,7 +29,7 @@ const directory = path.join(process.cwd(), "content", "thoughts");
 
 export const getThoughts = cache(async (): Promise<Thought[]> => {
   const entries = await readdir(directory, { withFileTypes: true });
-  const files = entries.filter(entry => entry.isFile() && entry.name.endsWith(".md"));
+  const files = entries.filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith(".md"));
   const thoughts = await Promise.all(files.map(async file => {
     const slug = file.name.slice(0, -3);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`Invalid thought filename: ${file.name}. Use lowercase words separated by hyphens.`);

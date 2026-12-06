@@ -7,7 +7,7 @@ import { imageSize } from "image-size";
 const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://akinduh.github.io";
 const entries = await readdir("content/thoughts");
 let checked = 0;
-for (const filename of entries.filter(name => name.endsWith(".md"))) {
+for (const filename of entries.filter(name => name.toLowerCase().endsWith(".md"))) {
   const { data } = matter(await readFile(path.join("content/thoughts", filename), "utf8"));
   if (data.draft || !data.coverImage) continue;
   const slug = filename.slice(0, -3);

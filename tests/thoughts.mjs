@@ -19,9 +19,9 @@ try {
     await page.goto("/thoughts/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await expect(page).toHaveTitle("Thoughts — Akindu Himan");
-    assert.equal(await page.locator(".thought-entry").count(), 1);
+    assert.ok(await page.locator(".thought-entry").count() >= 2);
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
-    assert.equal(await page.locator(".thought-entry time").getAttribute("datetime"), "2026-11-21");
+    assert.equal(await page.locator(".thought-entry").filter({ has: page.getByRole("heading", { name: title, exact: true }) }).locator("time").getAttribute("datetime"), "2026-11-21");
     if (width > 700) {
       await expect(page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "thoughts" })).toHaveAttribute("aria-current", "page");
     } else {
