@@ -169,11 +169,11 @@ export const technologies = [
 ];
 
 export const awards = [
-  { place: "Champion", title: "SLIoT Challenge 2025", detail: "Open Category · National IoT innovation competition" },
-  { place: "Finalist", title: "NUS Medical Grand Challenge 2026", detail: "Represented the only Sri Lankan team" },
-  { place: "1st runner-up", title: "Tech-Triathlon 2024", detail: "Rootcode · Hackathon, Designthon & Datathon" },
-  { place: "2nd runner-up", title: "Datastorm 6.0", detail: "OCTAVE & Rotaract Clubs of UoM and UoC" },
-  { place: "2nd runner-up", title: "SLIIT Codefest Datathon 2025", detail: "SLIIT in partnership with Rootcode" },
+  { place: "Champion", title: "SLIoT Challenge 2025", detail: "Open Category · National IoT innovation competition", href: "https://www.slt.lk/en/news/slt-mobitel-champions-innovation-and-celebrates-next-gen-tech-talent-sliot-2025" },
+  { place: "Finalist", title: "NUS Medical Grand Challenge 2026", detail: "Represented the only Sri Lankan team", href: "https://uvents.nus.edu.sg/event/mgc-2026/module/MGC_2026_Projects/project/14" },
+  { place: "1st runner-up", title: "Tech-Triathlon 2024", detail: "Rootcode · Hackathon, Designthon & Datathon", href: "https://tech-triathlon.rootcode.ai/2024" },
+  { place: "2nd runner-up", title: "Datastorm 6.0", detail: "OCTAVE & Rotaract Clubs of UoM and UoC", href: "https://uocfosrotaract.com/2025/07/22/data-storm-6-0-a-legacy-to-carry-forward/" },
+  { place: "2nd runner-up", title: "SLIIT Codefest Datathon 2025", detail: "SLIIT in partnership with Rootcode", href: "https://www.facebook.com/SliitCodefest/posts/codefest-2025-highlights-here-are-some-memorable-moments-from-the-datathon-compe/1343628544234280/" },
   { place: "4th place", title: "PREDICTA 1.0", detail: "IEEE · University of Peradeniya" },
 ];
 
