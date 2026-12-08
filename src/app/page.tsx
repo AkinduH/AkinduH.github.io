@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, BookOpen, Download, Github, GraduationCap, Heart, Linkedin, Mail, Trophy, Users } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, CalendarDays, Download, Github, GraduationCap, Heart, Linkedin, Mail, Trophy, Users } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { HeroArt } from "@/components/hero-art";
 import { Divider, Ribbon, Selection, Star } from "@/components/design";
@@ -91,6 +91,7 @@ export default function Home() {
           <div className="contact-star"><Star /></div>
           <h2 id="contact-title"><span>Have something in mind?</span><br />Let&apos;s build something meaningful.<br /><span>Or simply start with a hello.</span></h2>
           <a className="contact-email" href={`mailto:${profile.email}`}><span className="mail-icon"><Mail size={23} /><Heart size={10} fill="currentColor" /></span><span className="contact-email-address">{profile.email}</span><ArrowUpRight size={19} /></a>
+          <div className="contact-booking"><a className="button" href="https://calendar.app.google/1FSYgRwGEWPKJrQx6" target="_blank" rel="noopener noreferrer"><CalendarDays size={18} aria-hidden="true" />Book a meeting<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a></div>
           <div className="social-links" aria-label="Social profiles"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)"><Github size={23} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)"><Linkedin size={22} /></a><a href={profile.kaggle} target="_blank" rel="noreferrer" aria-label="Kaggle (opens in a new tab)"><Image src="/brands/kaggle.png" alt="" width={24} height={24} unoptimized /></a><a href={profile.huggingface} target="_blank" rel="noreferrer" aria-label="Hugging Face (opens in a new tab)"><Image src="/brands/huggingface.svg" alt="" width={28} height={26} /></a></div>
           <p className="contact-location">Based in Sri Lanka. Thinking beyond borders.</p>
         </section>

@@ -207,6 +207,8 @@ svg { flex-shrink: 0; }
 .contact-section h2 { font-size: clamp(22px, 2.6vw, 33px); font-weight: 500; line-height: 1.8; letter-spacing: -.8px; }.contact-section h2 > span { color: #bcbdb9; }
 .contact-email { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; margin-top: 43px; padding: 8px 0; }.contact-email > svg { color: #adada8; }.contact-email:hover { color: var(--blue); }.mail-icon { display: inline-flex; position: relative; color: #e5e5df; }.mail-icon > svg:last-child { position: absolute; color: #ed7868; top: 5px; left: 7px; }
 .social-links { display: flex; justify-content: center; gap: 14px; margin-top: 24px; }.social-links a { width: 46px; height: 46px; border: 1px solid #a7a8a1; border-radius: 50%; display: grid; place-items: center; color: #deded8; transition: border-color .2s, background .2s; }.social-links a:hover { background: #39aafa20; border-color: var(--blue); }.contact-location { font-size: 13px; color: #aaa; margin-top: 24px; }
+.contact-booking { margin-top: 20px; }
+.contact-booking .button { min-height: 44px; }
 .contact-email { max-width: 100%; }
 .contact-email-address { min-width: 0; overflow-wrap: anywhere; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; padding-bottom: 30px; font-size: 12px; color: #b5b5af; }.site-footer > span:nth-child(2), .site-footer > a { display: flex; align-items: center; gap: 6px; }.site-footer svg { width: 13px; }.site-footer > span:nth-child(2) > svg { color: #9ed7af; height: 15px; }
